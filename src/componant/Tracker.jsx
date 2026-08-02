@@ -28,7 +28,18 @@ function Tracker() {
 
   function updateTasks() {
     const updatedTasks = tasks.map((task) => {
-      return task.id === editId ? { ...task, txt: editText } : task;
+      return task.id === editId
+        ? {
+            ...task,
+            txt: editText,
+            addedAt: new Date().toLocaleTimeString("en-us", {
+              month: "short",
+              day: "numeric",
+              hour: "numeric",
+              minute: "2-digit",
+            }),
+          }
+        : task;
     });
     setTaks(updatedTasks);
     setEditText("");
