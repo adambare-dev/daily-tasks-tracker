@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./Tracker.css";
 import {
   FaEdit,
@@ -9,41 +9,9 @@ import {
 } from "react-icons/fa";
 
 function Tracker() {
-  const [tasks, setTaks] = useState([
-    {
-      id: 1,
-      txt: "react js",
-      completed: false,
-      addedAt: new Date().toLocaleTimeString("en-us", {
-        month: "short",
-        day: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-      }),
-    },
-    {
-      id: 2,
-      txt: "node js",
-      completed: true,
-      addedAt: new Date().toLocaleTimeString("en-us", {
-        month: "short",
-        day: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-      }),
-    },
-    {
-      id: 3,
-      txt: "express js",
-      completed: false,
-      addedAt: new Date().toLocaleTimeString("en-us", {
-        month: "short",
-        day: "numeric",
-        hour: "numeric",
-        minute: "2-digit",
-      }),
-    },
-  ]);
+  const [tasks, setTaks] = useState(
+    JSON.parse(localStorage.getItem("Tasks")) || [],
+  );
   const [input, setInput] = useState("");
   const [editId, setEditId] = useState(null);
   const [editText, setEditText] = useState("");
@@ -108,6 +76,9 @@ function Tracker() {
   const filteredTasks = tasks.filter((task) => {
     return task.txt.toLowerCase().includes(search.toLowerCase());
   });
+  useEffect(() => {
+    localStorage.setItem("Tasks", JSON.stringify(tasks));
+  }, [tasks]);
   return (
     <div className="task-container">
       {/* ----------------------header */}
