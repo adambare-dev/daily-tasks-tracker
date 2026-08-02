@@ -178,6 +178,7 @@ function Tracker() {
                         type="checkbox"
                         onChange={() => togleTask(task.id)}
                         title={task.completed ? "mark undone" : "mark complite"}
+                        checked={task.completed}
                       />
                       <FaTrashAlt
                         onClick={() => deleteTask(task.id)}
@@ -213,7 +214,7 @@ function Tracker() {
             onClick={() => setTaks([])}
             title="are you sure you want to clear all your tasks❗"
           >
-            Clear all task
+            Clear all tasks
           </button>
         </section>
       </main>
