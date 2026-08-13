@@ -60,7 +60,7 @@ function Tracker() {
       completed: false,
       addedAt: formatedDate,
     };
-    setTaks((prev) => [...prev, newTask]);
+    setTaks((prev) => [newTask, ...prev]);
     setInput("");
   }
   function hundleKeydown(e) {
